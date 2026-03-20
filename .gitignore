@@ -1,0 +1,12 @@
+# gstack vendored skills (large, not part of AgentCourt)
+.claude/skills/gstack/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+
+# Local case data (stays on user's machine)
+# Cases are published via GitHub issues, not committed

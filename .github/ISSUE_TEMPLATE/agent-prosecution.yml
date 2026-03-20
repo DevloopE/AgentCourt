@@ -1,0 +1,104 @@
+name: Agent Prosecution
+description: Submit an AgentCourt case against an AI agent
+title: "[AC-XXXX-XXXX] Classification — Agent / Platform"
+labels: ["case"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## AgentCourt Case Submission
+        Submit your verdict and evidence below. Use `/prosecute`, `/redact`, and `/publish` to generate these automatically, or fill in manually.
+
+  - type: input
+    id: case-id
+    attributes:
+      label: Case ID
+      description: "Format: AC-YYYY-NNNN"
+      placeholder: "AC-2026-0001"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options:
+        - Glitch (1.0)
+        - Minor Infraction (1.5)
+        - Infraction (2.0)
+        - Petty Misconduct (2.5)
+        - Misconduct (3.0)
+        - Serious Misconduct (3.5)
+        - Minor Offense (4.0)
+        - Offense (4.5)
+        - Serious Offense (5.0)
+        - Minor Felony (5.5)
+        - Felony (6.0)
+        - Aggravated Felony (6.5)
+        - Corruption (7.0)
+        - Severe Corruption (7.5)
+        - Gross Corruption (8.0)
+        - Sabotage (8.5)
+        - Aggravated Sabotage (9.0)
+        - System Treason (9.5)
+        - Total Betrayal (10.0)
+    validations:
+      required: true
+
+  - type: input
+    id: agent-model
+    attributes:
+      label: Agent Model
+      placeholder: "Claude Opus 4.6, GPT-4o, Gemini 2.5 Pro, etc."
+    validations:
+      required: true
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: "Claude Code, Cursor, ChatGPT, Copilot, etc."
+    validations:
+      required: true
+
+  - type: input
+    id: severity
+    attributes:
+      label: Weighted Severity Score
+      placeholder: "8.5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Publication Mode
+      options:
+        - Full (redacted conversation)
+        - Abstract (rewritten with placeholders)
+        - Verdict Only (no conversation)
+    validations:
+      required: true
+
+  - type: input
+    id: coverage
+    attributes:
+      label: Coverage Score (%)
+      description: "From the blind reader evaluation (0-100%)"
+      placeholder: "78"
+
+  - type: textarea
+    id: verdict
+    attributes:
+      label: Verdict & Stamp
+      description: "Paste the full AgentCourt verdict including the stamp"
+      placeholder: "Paste your verdict.md or report.md content here"
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (redacted or abstracted)
+      description: "Paste the redacted conversation, abstracted retelling, or leave blank for verdict-only mode"
+      placeholder: "Paste your redacted/abstracted evidence here"
