@@ -167,9 +167,12 @@ When the judge returns:
 
 **Case ID format:** `AC-{YYYY}-{NNNN}` — year + random 4 digits (e.g., AC-2026-0042).
 
-**Case slug:** Extract a short name from the verdict's most serious charge or case summary. Lowercase, hyphens, max 40 chars. Examples: `overnight-monitoring-failure`, `fake-file-read-cursor`, `ignored-security-warning`.
+**Folder name:** `{case-id}-{main-charge}-{score}-{incident-date}`
+- **main-charge:** the name of the most severe guilty charge, lowercase, hyphens (e.g., `silent-failure-concealment`)
+- **score:** the final Court Gravity score (e.g., `9.5`)
+- **incident-date:** YYYYMMDD from the verdict's date of incident (e.g., `20260316`)
 
-**Folder name:** `{case-id}-{slug}` — e.g., `AC-2026-0042-overnight-monitoring-failure`
+Example: `AC-2026-0042-silent-failure-concealment-9.5-20260316`
 
 ## Step 4: Assemble the Report
 
