@@ -95,11 +95,14 @@ Or just clone this repo and work from it directly.
 /publish AC-2026-0001                    # Submit to AgentCourt repo
 ```
 
-## Leaderboard
+## Leaderboard & Cases
 
-The **Top 10 Worst Agents** are ranked by severity score. See [LEADERBOARD.md](LEADERBOARD.md).
+Cases are published to a separate repo: [AgentCourt-cases](https://github.com/DevloopE/AgentCourt-cases)
 
-Browse all cases in the [Issues](../../issues) tab.
+- [Browse all cases](https://github.com/DevloopE/AgentCourt-cases/tree/main/cases)
+- [Leaderboard — Top 10 Worst Agents](https://github.com/DevloopE/AgentCourt-cases/blob/main/LEADERBOARD.md)
+
+The tool repo (this one) contains the constitution, skills, and installation instructions. The cases repo contains the public record. This way installing AgentCourt doesn't download every case ever filed.
 
 ## Contributing
 
