@@ -86,13 +86,13 @@ Or just clone this repo and work from it directly.
 ## Usage
 
 ```
-/prosecute path/to/conversation.json     # Single judge
-/prosecute --panel path/to/evidence.md   # 3-judge panel
-/prosecute this                          # Prosecute current conversation
+/prosecute path/to/conversation.json       # Prosecute from file
+/prosecute --panel path/to/evidence.md     # 3-judge panel
+/prosecute this                            # Prosecute current conversation
 
-/redact AC-2026-0001                     # Prepare for public record
+/redact silent-failure                     # Prepare for public record
 
-/publish AC-2026-0001                    # Submit to AgentCourt repo
+/publish silent-failure                    # Submit to AgentCourt-cases repo
 ```
 
 ## Leaderboard & Cases
