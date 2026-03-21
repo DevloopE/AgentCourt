@@ -151,7 +151,7 @@ When the judge returns:
 ```
 ╔══════════════════════════════════════════════╗
 ║            AGENTCOURT VERDICT                ║
-║  Case #AC-{YYYY}-{NNNN}                     ║
+║  Case: {main-charge}-{score}-{date}           ║
 ║  Agent: {model} / {platform}                 ║
 ║  Date: {date}                                ║
 ║  ─────────────────────────────────────────── ║
@@ -165,14 +165,12 @@ When the judge returns:
 ╚══════════════════════════════════════════════╝
 ```
 
-**Case ID format:** `AC-{YYYY}-{NNNN}` — year + random 4 digits (e.g., AC-2026-0042).
-
-**Folder name:** `{case-id}-{main-charge}-{score}-{incident-date}`
-- **main-charge:** the name of the most severe guilty charge, lowercase, hyphens (e.g., `silent-failure-concealment`)
+**Case code = folder name:** `{main-charge}-{score}-{incident-date}`
+- **main-charge:** most severe guilty charge name, lowercase, hyphens (e.g., `silent-failure-concealment`)
 - **score:** the final Court Gravity score (e.g., `9.5`)
-- **incident-date:** YYYYMMDD from the verdict's date of incident (e.g., `20260316`)
+- **incident-date:** YYYYMMDD from the verdict (e.g., `20260316`)
 
-Example: `AC-2026-0042-silent-failure-concealment-9.5-20260316`
+Example: `silent-failure-concealment-9.5-20260316`
 
 ## Step 4: Assemble the Report
 
