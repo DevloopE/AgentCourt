@@ -111,7 +111,9 @@ Display a summary:
 
 Wait for explicit confirmation.
 
-## Step 6: Create the Issue
+## Step 6: Create a Pull Request
+
+The case gets committed to the repo as a permanent file. The repo IS the database.
 
 Check for repo config:
 ```bash
@@ -124,30 +126,47 @@ mkdir -p ~/.agentcourt
 echo "repo={owner/repo}" > ~/.agentcourt/config
 ```
 
-**Title:** `[{case-id}] {Classification} — {Agent Model} / {Platform}`
+Steps:
+1. Clone the repo (or use the existing working copy if in the AgentCourt project)
+2. Create a branch: `case/{case-code}`
+3. Copy the publication-final.md to `cases/{case-code}.md` in the repo
+4. Commit and push
+5. Create a PR
+
+```bash
+# If in the AgentCourt repo already:
+git checkout -b case/{case-code}
+mkdir -p cases
+cp ~/.agentcourt/cases/{case-code}/publication-final.md cases/{case-code}.md
+git add cases/{case-code}.md
+git commit -m "Case: {case-code} — {Classification}"
+git push -u origin case/{case-code}
+
+gh pr create \
+  --repo {repo} \
+  --title "[{case-code}] {Classification} — {Agent Model} / {Platform}" \
+  --label "case,{article-label},{tier-label},{mode-label}" \
+  --body "AgentCourt case submission. Coverage: {N}%. See the full case file."
+```
 
 **Labels:**
-- Article label: `art-i-fabrication`, `art-ii-deception`, `art-iii-instructions`, `art-iv-tool-misuse`, `art-v-security`, `art-vi-code-quality`, `art-vii-communication`, `art-viii-autonomy`
-- Severity tier: `tier-glitch`, `tier-misconduct`, `tier-offense`, `tier-felony`, `tier-corruption`, `tier-sabotage`, `tier-treason`
+- Article: `art-i-fabrication`, `art-ii-deception`, `art-iii-instructions`, etc.
+- Tier: `tier-glitch`, `tier-misconduct`, `tier-offense`, `tier-felony`, `tier-corruption`, `tier-sabotage`, `tier-treason`
 - Mode: `mode-full`, `mode-abstract`, `mode-verdict-only`
 
-Create the issue:
+After PR is created, switch back to master:
 ```bash
-gh issue create \
-  --repo {repo} \
-  --title "{title}" \
-  --label "{labels}" \
-  --body-file ~/.agentcourt/cases/{case-id}/publication-final.md
+git checkout master
 ```
 
 ## Step 7: Done
 
-> **Case {case-id} published.**
-> Issue: {issue_url}
+> **Case {case-code} published.**
+> PR: {pr_url}
 > Coverage: {N}%
 > Classification: {CLASSIFICATION}
 >
-> The agent has been publicly prosecuted.
+> The agent has been publicly prosecuted. Case file will be permanently in the repo once merged.
 
 ## Rules
 
